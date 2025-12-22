@@ -248,5 +248,6 @@ Run: Churn_analysis.ipynb
 - GitHub
 
 
+![Telecom churn](https://github.com/user-attachments/assets/83cd10df-472c-4541-b96a-9ffadae9a4e8)
 
 
