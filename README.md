@@ -55,20 +55,69 @@ The final outcome is a portfolio-ready, business-focused analytics project.
 - Found class imbalance in churn data
 
 ---
+## 🧠 Machine Learning Methodology
 
-### 3️⃣ Baseline Model
-
-**Model:** Logistic Regression  
-**Purpose:** Establish reference performance
-
-**Observation**
-
-- High accuracy
-- Low recall for churners
-
-➡️ Many churners were missed (business risk)
+This project follows a structured machine learning pipeline focused on **business impact**, not just model accuracy.
 
 ---
+
+###  3. Train–Test Split
+
+- Features and target variable (`ChurnFlag`) were separated
+- Data was split into **training and testing sets**
+- Numerical features were **scaled** before modeling
+
+**Purpose**
+- Train set is used to learn churn patterns  
+- Test set simulates unseen, real-world customers  
+
+**Business Reasoning**
+> Ensures the model is evaluated on new customers, just like in a real deployment.
+
+---
+
+###  4 Baseline Model
+
+- **Model Used:** Logistic Regression (default settings)
+- **Goal:** Establish a reference performance benchmark
+
+**Observations**
+- High overall accuracy  
+- **Low recall for churners**
+- Many churners were predicted as non-churn  
+
+**Key Issue**
+- High number of **False Negatives**
+
+**Business Impact**
+> Missing churners is costly because these customers leave without any retention attempt.
+
+---
+### 5. Balanced Logistic Regression Model
+
+The logistic regression model was retrained using class weights to improve churn detection.
+
+**Improvements Over Baseline**
+- **Significant increase in churn recall**  
+- Overall accuracy remained reasonably stable  
+- Model became better aligned with retention objectives  
+
+**Key Insight**
+> In churn prediction, recall is more important than accuracy.
+
+---
+
+### 6. Threshold Optimization (Critical Step)
+
+Instead of using the default probability threshold of **0.5**, a **lower custom threshold** was applied.
+
+**Implementation**
+- The model outputs churn probabilities  
+- Customers with probabilities above the chosen threshold are flagged as high-risk  
+
+python
+y_prob = model.predict_proba(X_test_scaled)[:, 1]
+
 ### 7️⃣ Profit-Based Decision Logic
 
 Not all churners are worth saving.
