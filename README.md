@@ -1,5 +1,9 @@
 # 📊 Telecom Customer Churn Prediction & Profit Optimization
 
+**[Open the live dashboard](https://syed-abdullah-hassan-zaidi0.github.io/telecom-churn-analytics/)**
+
+The live version lists only customers who have not left yet, scored by a model trained without `customerID`. Its contact list and profit are therefore lower than in the Power BI screenshot below.
+
 ## 🔍 Project Overview
 
 Customer churn is a major challenge in the telecom industry. Losing high-value customers directly impacts revenue, while blindly contacting all customers increases operational costs.
@@ -248,6 +252,6 @@ Run: Churn_analysis.ipynb
 - GitHub
 
 
-![Telecom churn](https://github.com/user-attachments/assets/83cd10df-472c-4541-b96a-9ffadae9a4e8)
+![Telecom churn](Image/Telecom%20churn.JPG)
 
 
